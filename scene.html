@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Merry Christmas</title>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600&display=swap">
 <style>
   :root{
     --bg:#07070c;
@@ -204,7 +203,7 @@
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<audio id="soundtrack" src="soundtrack.mp3" preload="auto" loop></audio>
+<audio id="soundtrack" src="soundtrack.mp3" preload="none" loop></audio>
 <button id="sound-toggle" type="button">开启声音</button>
 <div class="stage">
 
@@ -244,7 +243,7 @@
 
 <script src="vendor/three.min.js"></script>
 <script src="interaction.js"></script>
-<script src="vendor/hanzi-medians.js"></script>
+<script src="hanzi-loader.js"></script>
 <script src="vendor/hershey-latin.js"></script>
 <script src="greeting.js"></script>
 <script src="photos.js"></script>

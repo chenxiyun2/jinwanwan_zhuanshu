@@ -12,6 +12,11 @@
   const width = 438;
   const height = 239;
   const greetingText = canvas.textContent.trim() || '圣诞快乐';
+  if (typeof hanziMedians === 'undefined' && greetingText !== '圣诞快乐') {
+    window.noelHanzi?.ensure(greetingText).then(loaded => {
+      if (loaded && canvas.textContent.trim() === greetingText) window.noelGreeting.update();
+    }).catch(() => {});
+  }
   const characters = Array.from(greetingText).filter(character => !/\s/u.test(character));
   const isClassicEnglish = /^merry christmas$/iu.test(greetingText);
   const latinText = greetingText.replace(/[‘’]/g, "'").replace(/[“”]/g, '"')

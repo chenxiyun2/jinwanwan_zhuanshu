@@ -37,6 +37,7 @@
   let previewAudioUrl;
   let frame = document.getElementById('preview');
   let assetsRequest;
+  let sceneRequest;
   let audioRequest;
   let busy = false;
   let readingPhotos = false;
@@ -217,7 +218,15 @@
   });
   showMusicPicker();
 
-  function loadAssets() {
+  function loadAssets(previewing = false) {
+    if (previewing && location.protocol !== 'file:') {
+      if (!sceneRequest) sceneRequest = fetch('scene.html').then(response => {
+        if (!response.ok) throw new Error('场景加载失败，请重试。');
+        return response.text();
+      }).then(scene => ({ scene, scripts: {}, notices: {}, online: true }))
+        .catch(error => { sceneRequest = undefined; throw error; });
+      return sceneRequest;
+    }
     if (!assetsRequest) {
       assetsRequest = new Promise((resolve, reject) => {
         const script = document.createElement('script');
@@ -291,6 +300,16 @@
 
   function buildDocument(settings, assets, audio, previewing) {
     const doc = new DOMParser().parseFromString(assets.scene, 'text/html');
+    if (assets.online) {
+      const base = doc.createElement('base');
+      base.href = new URL('.', location.href).href;
+      doc.head.prepend(base);
+    } else if (!previewing && /\p{Script=Han}/u.test(settings.greeting)) {
+      const hanzi = doc.createElement('script');
+      hanzi.src = 'vendor/hanzi-medians.js';
+      const greetingScript = doc.querySelector('script[src="greeting.js"]');
+      greetingScript.before(hanzi);
+    }
     doc.documentElement.dataset.treeTemplate = settings.template;
     doc.documentElement.dataset.treeTheme = settings.theme;
     doc.documentElement.dataset.renderQuality = settings.quality;
@@ -327,6 +346,11 @@
         script.remove();
         continue;
       }
+      if (path === 'hanzi-loader.js' && !previewing) {
+        script.remove();
+        continue;
+      }
+      if (assets.online) continue;
       if (typeof assets.scripts[path] !== 'string') throw new Error('缺少作品脚本：' + path);
       script.removeAttribute('src');
       script.textContent = '\n' + scriptText(assets.scripts[path]) + '\n';
@@ -423,10 +447,10 @@
         return;
       }
       const [assets, custom] = await Promise.all([
-        loadAssets(),
+        loadAssets(previewing),
         settings.mode === 'custom' ? fileAsAudio(selectedFile) : undefined
       ]);
-      const audio = settings.mode === 'default' ? assets.audio : custom;
+      const audio = settings.mode === 'default' ? (assets.online ? new URL('soundtrack.mp3', location.href).href : assets.audio) : custom;
       const html = buildDocument(settings, assets, audio, previewing);
       if (previewing) {
         startPreviewMusic(settings.mode, settings.mode === 'custom' ? selectedFile : undefined);

@@ -9,6 +9,7 @@ import re
 root = Path(__file__).resolve().parent
 scene = (root / "scene.html").read_text(encoding="utf-8")
 paths = re.findall(r'<script\s+src="([^"]+)"', scene)
+paths.append("vendor/hanzi-medians.js")
 assert paths and all("://" not in path for path in paths)
 notices = [
     ["vendor/three.min.js", "vendor/LICENSE-three.txt"],
