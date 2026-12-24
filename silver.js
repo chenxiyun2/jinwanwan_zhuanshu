@@ -201,7 +201,7 @@ const noelSilver = (() => {
     const makeBulb = bulbFactory();
     const makeSnowflake = snowflakeFactory();
     const { photos, makeFrame } = noelPhotoFrames;
-    const photoSlots = [3, 10, 15, 16, 21, 28];
+    const photoSlots = [3, 10, 15, 16, 21, 28, 6, 25];
     const hook = new THREE.LineBasicMaterial({ color: 0xc6a46b });
     const strand = [new THREE.Vector3(0, 0.085, 0), new THREE.Vector3(0, 0, 0)];
     const decorations = Array.from({ length: 32 }, (_, i) => {

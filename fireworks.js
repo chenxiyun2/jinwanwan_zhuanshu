@@ -7,7 +7,7 @@ const noelFireworks = (() => {
   const ready = 8.18;
   const orbits = [[0.92, 26.95], [0.48, -24.80], [3.18, 23.25], [4.20, -26.20]];
   const trails = orbits.length;
-  const photoHeights = [0.17, 0.31, 0.43, 0.54, 0.66, 0.76];
+  const photoHeights = [0.17, 0.31, 0.43, 0.54, 0.66, 0.76, 0.24, 0.84];
   const displays = [
     [0.08, -1.69, 2.82, 0.62, 1.00, 0.32],
     [0.33, 1.74, 4.46, -0.42, 0.86, 0.96],

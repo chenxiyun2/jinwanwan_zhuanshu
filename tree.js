@@ -1475,7 +1475,7 @@
     if (object.isLight) object.layers.enable(1);
   });
   const silverOrnaments = silver && silver.create(scene, camera, TREE_BOTTOM, TREE_TOP);
-  const heartPhotoSlots = [0.190, 0.242, 0.438, 0.481, 0.658, 0.721];
+  const heartPhotoSlots = [0.190, 0.242, 0.438, 0.481, 0.658, 0.721, 0.320, 0.580];
   const heartPhotos = nonHeartTemplate ? [] : noelPhotoFrames.photos.map((photo, index) => ({
     holder: noelPhotoFrames.hang(photo, scene), height: heartPhotoSlots[index]
   }));
