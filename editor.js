@@ -17,7 +17,7 @@
   const photoFeedback = document.getElementById('photo-feedback');
   const addPhotos = document.getElementById('add-photos');
   const photos = [];
-  const photoLimit = 6;
+  const photoLimit = 8;
   const musicMode = document.getElementById('music-mode');
   const picker = document.getElementById('music-picker');
   const musicFile = document.getElementById('music-file');
